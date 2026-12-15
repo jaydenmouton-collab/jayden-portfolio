@@ -468,7 +468,6 @@ const study = {
             loop: true,
             playInView: true,
           },
-          frameStyle: { aspectRatio: '400 / 251' },
         },
       ],
     },

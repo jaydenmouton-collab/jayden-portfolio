@@ -113,7 +113,7 @@ class CaseStudy extends React.Component {
   }
 
   // Video behaviours, set per video in the content file:
-  //   playInView  – restarts each time it reaches the middle of the screen
+  //   playInView  – starts when it reaches the middle of the screen, pauses when it leaves
   //   once        – plays through once (no loop)
   //   keepLooping – kept looping while visible
   //   loopAlways  – loops from the start
@@ -144,9 +144,12 @@ class CaseStudy extends React.Component {
     this.midIo = new IntersectionObserver((es) => {
       es.forEach((e) => {
         const v = e.target;
-        if (!e.isIntersecting) { if (v.loop && !v.paused) v.pause(); return; }
-        try { v.currentTime = 0; } catch (x) { /* ignore */ }
-        play(v);
+        if (!e.isIntersecting) { if (!v.paused) v.pause(); return; }
+        // First time: start from the beginning. After that, carry on where it
+        // left off, so scrolling back and forth doesn't restart (re-fade) it.
+        if (!v._scStarted) { v._scStarted = true; try { v.currentTime = 0; } catch (x) { /* ignore */ } }
+        else if (v.ended && v.loop) { try { v.currentTime = 0; } catch (x) { /* ignore */ } }
+        if (!v.ended) play(v);
       });
     }, (window.innerHeight > 1400 ? { threshold: 0.35 } : { rootMargin: '-35% 0px -35% 0px', threshold: 0 }));
     vids.forEach((v) => this.midIo.observe(v));

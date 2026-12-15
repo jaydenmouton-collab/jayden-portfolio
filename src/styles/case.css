@@ -141,7 +141,7 @@ blockquote.sc-quote::after{content:"";position:absolute;left:64px;bottom:-24px;w
 .sc-rev.sc-arm .sc-mark{background-repeat:no-repeat;background-size:0% 100%;transition:background-size .9s cubic-bezier(.6,.1,.3,1) .45s}
 .sc-rev.sc-arm.sc-in .sc-mark{background-size:100% 100%}
 .sc-rev.sc-arm.sc-in .sk-frame{animation:sc-frame-in .8s cubic-bezier(.3,1.35,.5,1) .08s both}
-@keyframes sc-frame-in{from{opacity:0;scale:.94;rotate:-1.6deg}to{opacity:1;scale:1;rotate:0deg}}
+@keyframes sc-frame-in{from{scale:.94;rotate:-1.6deg}to{scale:1;rotate:0deg}}
 .sc-rev.sc-arm:not(.sc-in) .sk-chip{opacity:0}
 .sc-rev.sc-arm.sc-in .sk-chip{animation:sc-chip .45s cubic-bezier(.3,1.7,.5,1) both;animation-delay:.3s}
 .sc-rev.sc-arm.sc-in .sk-chip:nth-child(2){animation-delay:.38s}
@@ -165,9 +165,9 @@ blockquote.sc-quote::after{content:"";position:absolute;left:64px;bottom:-24px;w
 .sc-slide.is-on{scale:1}
 .sc-foot > img{transform-origin:50% 100%;animation:sc-sway 4.5s ease-in-out infinite}
 @keyframes sc-sway{0%,100%{rotate:-1.5deg}50%{rotate:1.5deg}}
-.sc-foot > svg.sk-ink:not([preserveAspectRatio]){animation:sc-twinkle 2.8s ease-in-out infinite}
-.sc-foot > svg.sk-ink:not([preserveAspectRatio]) + svg.sk-ink:not([preserveAspectRatio]){animation-delay:1.3s}
-@keyframes sc-twinkle{0%,100%{scale:1;rotate:0deg}50%{scale:.7;rotate:20deg}}
+.sc-foot > svg.sk-ink:not([preserveAspectRatio]){animation:sc-cloud-drift 7s ease-in-out infinite}
+.sc-foot > svg.sk-ink:not([preserveAspectRatio]) + svg.sk-ink:not([preserveAspectRatio]){animation-duration:9s;animation-delay:-3s;animation-direction:reverse}
+@keyframes sc-cloud-drift{0%,100%{translate:0 0}50%{translate:-14px 0}}
 .sc-car-btn:active{scale:.92}
 }
 .sk-bookc{cursor:pointer}
@@ -254,3 +254,11 @@ blockquote.sc-quote::after{content:"";position:absolute;left:64px;bottom:-24px;w
 @keyframes sk-pin-pop{0%{transform:scale(.4)}100%{transform:scale(1)}}
 @keyframes sk-pin-shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
 @media (prefers-reduced-motion:reduce){.sk-pin-boxes.is-wrong{animation:none}.sk-pin-cell.is-filled span{animation:none}}
+
+/* One fade per block: containers whose children animate in don't also fade
+   themselves, so nothing visibly fades in twice while scrolling. */
+.sc-learn.sc-rev.sc-in,.sc-insight.sc-rev.sc-in,.sc-two.sc-rev.sc-in{animation:none !important}
+.sc-reveal-simple .sc-learn.sc-rev.sc-in > div,.sc-reveal-simple .sc-insight.sc-rev.sc-in > *,.sc-reveal-simple .sc-two.sc-rev.sc-in > *{animation:sc-card-in .65s cubic-bezier(.3,1.3,.5,1) both}
+.sc-reveal-simple .sc-insight.sc-rev.sc-in > :nth-child(2),.sc-reveal-simple .sc-two.sc-rev.sc-in > :nth-child(2),.sc-reveal-simple .sc-learn.sc-rev.sc-in > div:nth-child(2){animation-delay:.14s}
+.sc-reveal-simple .sc-learn.sc-rev.sc-in > div:nth-child(3){animation-delay:.28s}
+@media (prefers-reduced-motion:reduce){.sc-reveal-simple .sc-rev.sc-in > *{animation:none !important}}
