@@ -225,11 +225,31 @@ Every push to `main` redeploys the site.
 
 ---
 
+## Guest gallery setup (Vercel)
+
+One-time setup so drawings are shared between visitors:
+
+1. In Vercel, open the project → **Storage** → **Create Database** → **Blob**.
+   Name it `guest-gallery`, choose **Public** access, and connect it to this project
+   (all environments). Vercel adds the `BLOB_READ_WRITE_TOKEN` setting automatically.
+2. Project → **Settings → Environment Variables** → add `GALLERY_ADMIN_KEY` with a long
+   secret of your choice (a password-like string).
+3. **Deployments** → on the latest one, **⋯ → Redeploy**.
+
+To remove a drawing: open `https://your-site/gallery?admin=YOUR_KEY` once in your browser.
+Delete buttons then show on every drawing (hover over a drawing to see it), in that browser only.
+
+When running locally with `npm run dev` there is no server function, so drawings stay on
+your computer and upload the next time you use the live site. To run the real thing
+locally, use `npx vercel dev`.
+
 ## Good to know
 
 - **PIN lock (ALLPS-i, PIN 2005)** is a polite gate, not real security: the content
   still ships with the site. Don't put anything truly confidential behind it.
-- **Guest gallery** drawings are saved in each visitor's own browser (localStorage), as
-  in the design. Sharing drawings between visitors would need a small backend later.
+- **Guest gallery** drawings are shared with every visitor. They're stored in Vercel
+  Blob by a small server function (`api/gallery.js`). Visitors can delete only their own
+  drawings; you can delete any of them (see "Guest gallery setup" below).
 - Placeholders still to fill: Inkblot `readTime` ("≈ [6] min read") and the
-  "[Team / Users]" label, the "Adagin logo" text in the Adagin hero, and Little project 4.
+  "[Team / Users]" label, the "Adagin logo" text in the Adagin hero, and Little project 4 (an empty slot
+  for now: swap `{ slot: true }` in `src/content/littleProjects.js` for the real project).

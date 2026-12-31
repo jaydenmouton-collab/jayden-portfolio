@@ -1,6 +1,7 @@
 import React from 'react';
 import { withPageStyle } from '../lib/pageStyle.jsx';
 import css from '../styles/gallery.css?inline';
+import { fetchShared, flushPending, getPending, setPending, getOwned, getAdminKey, setAdminKey, deleteShared } from '../lib/galleryApi.js';
 
 // Ported from the "Gallery" design. Logic is kept as close to the design prototype as possible.
 class Gallery extends React.Component {
@@ -11,18 +12,30 @@ class Gallery extends React.Component {
 
   componentDidMount() {
     var self = this;
+    // /gallery?admin=YOUR_KEY turns on delete buttons for every drawing (this browser only).
+    var q = new URLSearchParams(window.location.search);
+    if (q.has('admin')) {
+      setAdminKey(q.get('admin'));
+      window.history.replaceState(null, '', window.location.pathname);
+    }
     this.load();
+    flushPending().then(function (n) {
+      if (n) self.load(true);
+    });
     this.onStorage = function (e) {
       if (!e || e.key === 'sk-gallery-mine') self.load();
     };
     window.addEventListener('storage', this.onStorage);
     this.onFocus = function () {
-      self.load();
+      self.load(true);
     };
     window.addEventListener('focus', this.onFocus);
     this.poll = setInterval(function () {
       self.load();
     }, 2500);
+    this.sharedPoll = setInterval(function () {
+      self.load(true);
+    }, 15000);
     this.onResize = function () {
       self.measureCols();
     };
@@ -47,54 +60,75 @@ class Gallery extends React.Component {
     window.removeEventListener('focus', this.onFocus);
     window.removeEventListener('resize', this.onResize);
     clearInterval(this.poll);
+    clearInterval(this.sharedPoll);
+    this.gone = true;
   }
-  load() {
-    var raw = '[]';
-    try {
-      raw = window.localStorage.getItem('sk-gallery-mine') || '[]';
-    } catch (e) {
-      raw = '[]';
+  // Drawings = everyone's shared drawings + any of yours still waiting to upload.
+  load(refreshShared) {
+    var self = this;
+    var pending = getPending();
+    var raw = JSON.stringify(pending);
+    if (raw !== this.raw) {
+      this.raw = raw;
+      this.setState({ pending: pending });
     }
-    if (raw === this.raw) return;
-    this.raw = raw;
-    var list = [];
-    try {
-      list = JSON.parse(raw) || [];
-    } catch (e) {
-      list = [];
+    if (refreshShared || !this.loadedShared) {
+      this.loadedShared = true;
+      fetchShared().then(function (items) {
+        if (self.gone) return;
+        if (items) self.setState({ shared: items, offline: false });
+        else self.setState({ offline: true });
+      });
     }
-    this.setState({ items: Array.isArray(list) ? list : [] });
   }
-  remove(id) {
-    var list = ((this.state || {}).items || []).filter(function (x) {
-      return x.id !== id;
+  remove(g) {
+    var self = this;
+    if (g.pending) {
+      setPending(
+        getPending().filter(function (x) {
+          return x.id !== g.id;
+        }),
+      );
+      this.load();
+      return;
+    }
+    // Hide straight away, then delete on the server.
+    this.setState({
+      shared: ((this.state || {}).shared || []).filter(function (x) {
+        return x.id !== g.id;
+      }),
     });
-    var raw = JSON.stringify(list);
-    try {
-      window.localStorage.setItem('sk-gallery-mine', raw);
-    } catch (e) {}
-    this.raw = raw;
-    this.setState({ items: list });
+    deleteShared(g.id).then(function (ok) {
+      if (!ok) self.load(true);
+    });
   }
   renderVals() {
     var self = this;
-    var items = (this.state || {}).items || [];
+    var st = this.state || {};
+    var owned = getOwned();
+    var admin = !!getAdminKey();
+    var items = (st.pending || [])
+      .map(function (g) {
+        return Object.assign({}, g, { pending: true });
+      })
+      .concat(st.shared || []);
     var rots = ['-2deg', '1.5deg', '-1deg', '2deg', '-1.5deg', '1deg'];
     var gallery = items
       .filter(function (g) {
         return g && g.src;
       })
       .map(function (g, k) {
+        var mine = !!(g.pending || owned[g.id]);
         return {
           id: g.id,
           title: g.title || 'Untitled doodle',
           src: g.src,
           alt: 'Drawing: ' + (g.title || 'Untitled doodle'),
           rot: rots[k % rots.length],
-          mine: true,
-          delLabel: 'Delete your drawing ' + (g.title || 'Untitled doodle'),
+          mine: mine || admin,
+          delLabel: (mine ? 'Delete your drawing ' : 'Delete drawing ') + (g.title || 'Untitled doodle'),
           del: function () {
-            self.remove(g.id);
+            self.remove(g);
           },
         };
       });

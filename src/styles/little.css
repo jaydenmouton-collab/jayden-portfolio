@@ -241,9 +241,10 @@ blockquote.sc-quote::after{content:"";position:absolute;left:64px;bottom:-24px;w
 .lb-pic img,.lb-pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .lb-pic .sc-idea p{font-size:12px}
 .lb-pills .sk-chip.is-empty{display:none}
-.lb-item.is-slot .lb-note,.lb-item.is-slot .sc-tape,.lb-item.is-slot .lb-cap,.lb-item.is-slot .sc-idea,.lb-item.is-slot .lb-photo{visibility:hidden}
-.lb-item.is-slot .lb-pol{background:none;border-color:transparent;box-shadow:none;pointer-events:none}
-.lb-item.is-slot .lb-pic{border:0;background:none}
+/* Empty slot: hidden polaroid (so it can't be clicked or focused) with a grey shape in its place, like .sk-gal-slot */
+.lb-item.is-slot .lb-note,.lb-item.is-slot .lb-pol{visibility:hidden}
+.lb-item.is-slot .lb-pol::before{content:"";position:absolute;inset:-2px;visibility:visible;pointer-events:none;border-radius:6px;background:rgba(20,20,20,0.05)}
+.lb-item.is-slot .lb-cap::before{content:"\00a0"}
 .lb-photo{position:absolute;inset:0;background-size:cover;background-position:center;pointer-events:none}
 .lb-cap{display:block;padding:9px 4px 11px;text-align:center;font-family:'Shantell Sans',system-ui,sans-serif;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lb-pol .sc-tape{top:-12px;left:50%;width:70px;height:22px;transform:translateX(-50%) rotate(-4deg)}
@@ -277,9 +278,10 @@ html,body{overflow:hidden}
 .lb-page > div{justify-content:space-between !important;gap:clamp(18px,3vh,34px) !important}
 .lb-item{grid-template-columns:auto minmax(0,1fr) !important;gap:clamp(22px,3.4vw,56px) !important;align-items:start !important}
 .lb-item.flip{grid-template-columns:minmax(0,1fr) auto !important}
-.lb-pol{width:min(calc((100vh - 350px) / 2 - 10px),calc((100vw - 120px) / 2 * 0.42),340px);min-width:120px}
-.lb-note{gap:12px;padding-top:6px}
-.lb-title{font-size:clamp(24px,2.5vw,40px) !important}
+.lb-pol{width:min(calc((100vh - 350px) / 2 - 10px),calc((100vw - 120px) / 2 * 0.37),340px);min-width:120px}
+.lb-note{gap:12px;padding-top:6px;container-type:inline-size}
+/* 12cqi: the longest word ("CitySightseeing") always fits its column instead of running under the polaroid */
+.lb-title{font-size:min(clamp(24px,2.5vw,40px),12cqi) !important}
 .lb-pills .sk-chip{font-size:13px}
 .lb-body{font-size:clamp(14px,1.05vw,16px);max-width:34ch}
 .lb-folio{display:block;bottom:clamp(14px,2.2vh,22px);left:clamp(40px,3.8vw,64px) !important;right:auto !important;font-size:16px;color:rgba(20,20,20,0.55)}
@@ -303,8 +305,8 @@ html,body{overflow:hidden}
 .lb-face.lb-page-r::after{background:linear-gradient(90deg,rgba(20,20,20,.28),rgba(20,20,20,0) 70%)}
 .lb-face.lb-page-l::after{background:linear-gradient(270deg,rgba(20,20,20,.28),rgba(20,20,20,0) 70%)}
 @keyframes lb-leaf-shade{0%{opacity:0}45%{opacity:1}100%{opacity:0}}
-@media (max-width:900px){html,body{overflow:auto}.lb-wrap{height:auto;padding:88px 16px 24px !important}.lb-page{padding:28px 22px !important}.lb-pol{width:min(100%,240px)}.lb-item,.lb-item.flip{grid-template-columns:auto minmax(0,1fr) !important}.lb-item.flip .lb-pol{order:0}.lb-bar{position:static;display:flex;align-items:center;justify-content:center;gap:16px;margin:18px auto 0 !important;pointer-events:auto}.lb-bar .lb-btn{position:static;transform:none !important;width:52px;height:46px}.lb-bar .lb-btn.is-off{opacity:.35}.lb-count{position:static;transform:none}.lb-page{padding:28px 22px 44px !important}.lb-folio{display:block;left:22px !important}}
-@media (max-width:520px){.lb-item,.lb-item.flip{grid-template-columns:minmax(0,1fr) !important}}
+@media (max-width:900px){html,body{overflow:auto}.lb-wrap{height:auto;padding:88px 16px 24px !important}.lb-page{padding:28px 22px !important}.lb-pol{width:min(240px,32vw)}.lb-item,.lb-item.flip{grid-template-columns:auto minmax(0,1fr) !important}.lb-item.flip .lb-pol{order:0}.lb-bar{position:static;display:flex;align-items:center;justify-content:center;gap:16px;margin:18px auto 0 !important;pointer-events:auto}.lb-bar .lb-btn{position:static;transform:none !important;width:52px;height:46px}.lb-bar .lb-btn.is-off{opacity:.35}.lb-count{position:static;transform:none}.lb-page{padding:28px 22px 44px !important}.lb-folio{display:block;left:22px !important}}
+@media (max-width:520px){.lb-item,.lb-item.flip{grid-template-columns:minmax(0,1fr) !important}.lb-pol{width:min(100%,240px)}}
 .sk-logo{transition:transform .25s cubic-bezier(.2,.8,.2,1)}.sk-logo-link:hover .sk-logo{transform:rotate(-6deg) scale(1.06)}
 .lb-pol .lb-pic,.lb-pol .lb-cap{cursor:inherit}
 .lb-pol:focus-visible{outline:3px solid #E2462B;outline-offset:4px}
@@ -323,4 +325,4 @@ html,body{overflow:hidden}
 .lb-x:focus-visible{outline:3px solid #E2462B;outline-offset:3px}
 @media (max-width:640px){.lb-x{top:-20px;right:-6px;width:50px;height:50px}.lb-mv{aspect-ratio:4/3}}
 @media (prefers-reduced-motion:reduce){.lb-modal,.lb-modal-box{transition:none}}
-@media (max-width:900px){.lb-item.is-slot{display:none}.lb-bar .lb-btn.is-off{display:none}}
+@media (max-width:900px){.lb-bar .lb-btn.is-off{display:none}}

@@ -8,6 +8,7 @@
 //   video                  clicking the polaroid opens this video in a pop-over
 //   link                   …or opens this website in a new tab instead
 //   idea                   label shown when there is no picture yet
+//   slot                   true = an empty grey space for a future project (no other fields)
 export const LITTLE_PROJECTS = [
   {
     title: 'Lawfirm Outreach',
@@ -42,15 +43,6 @@ export const LITTLE_PROJECTS = [
     video: '/media/97276eba252ddc4a9b772227ec34a598.mp4',
     img: '/media/10ca3befee631792b14436e7485011ef.webp',
   },
-  // Little project 4: placeholder until the real details are in.
-  {
-    title: '[Little project 4]',
-    date: '[Month 2026]',
-    pill1: '[Figma]',
-    pill2: '[Website]',
-    body: '[One or two sentences on what it is and why you made it.]',
-    idea: 'Project 4 visual',
-    video: '',
-    img: '',
-  },
+  // Little project 4: an empty slot. Replace with the real details when they're ready.
+  { slot: true },
 ];

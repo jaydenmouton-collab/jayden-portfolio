@@ -4,6 +4,7 @@ import css from '../styles/home.css?inline';
 import { WorkCard, BookCard } from '../components/WorkCard.jsx';
 import { CASE_STUDIES } from '../content/caseStudies/index.js';
 import { attachPinGates } from '../lib/pinGate.js';
+import { saveDrawing, flushPending } from '../lib/galleryApi.js';
 
 const isSmallScreen = () => window.matchMedia && window.matchMedia('(max-width: 760px)').matches;
 
@@ -70,6 +71,7 @@ class Home extends React.Component {
     this.initDraw();
     this.setupPin();
     this.setupBook();
+    flushPending(); // finish sharing any drawing that didn't upload last time
   }
   initDraw() {
     var self = this;
@@ -752,13 +754,13 @@ class Home extends React.Component {
           src: self.pendingSrc || '',
           at: Date.now(),
         };
-        if (item.src) self.mine = [item].concat(self.mine || []).slice(0, 40);
-        self.saveMine();
+        // Shared with everyone through /api/gallery (kept on this device until it uploads).
+        if (item.src) saveDrawing(item);
         var c = self.canvas;
         if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height);
         self.strokes = 0;
         self.history = [];
-        self.setState({ naming: false, hasInk: false, justSaved: true, galleryN: (self.mine || []).length });
+        self.setState({ naming: false, hasInk: false, justSaved: true, galleryN: (self.state.galleryN || 0) + 1 });
       };
       this.onTitleKey = function (e) {
         if (!e) return;
