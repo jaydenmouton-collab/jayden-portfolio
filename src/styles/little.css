@@ -241,10 +241,6 @@ blockquote.sc-quote::after{content:"";position:absolute;left:64px;bottom:-24px;w
 .lb-pic img,.lb-pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .lb-pic .sc-idea p{font-size:12px}
 .lb-pills .sk-chip.is-empty{display:none}
-/* Empty slot: hidden polaroid (so it can't be clicked or focused) with a grey shape in its place, like .sk-gal-slot */
-.lb-item.is-slot .lb-note,.lb-item.is-slot .lb-pol{visibility:hidden}
-.lb-item.is-slot .lb-pol::before{content:"";position:absolute;inset:-2px;visibility:visible;pointer-events:none;border-radius:6px;background:rgba(20,20,20,0.05)}
-.lb-item.is-slot .lb-cap::before{content:"\00a0"}
 .lb-photo{position:absolute;inset:0;background-size:cover;background-position:center;pointer-events:none}
 .lb-cap{display:block;padding:9px 4px 11px;text-align:center;font-family:'Shantell Sans',system-ui,sans-serif;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lb-pol .sc-tape{top:-12px;left:50%;width:70px;height:22px;transform:translateX(-50%) rotate(-4deg)}

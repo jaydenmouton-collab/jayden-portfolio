@@ -54,7 +54,6 @@ class LittleProjects extends React.Component {
     var s = this.state || {};
     if (s.turning || isNaN(idx) || !this.projects()[idx]) return;
     var proj = this.projects()[idx];
-    if (proj.slot) return;
     if (proj.link) {
       window.open(proj.link, '_blank', 'noopener');
       return;
@@ -171,7 +170,7 @@ class LittleProjects extends React.Component {
         p = list[idx];
       if (!p) return null;
       return {
-        cls: 'lb-item' + (k % 2 ? ' flip' : '') + (p.slot ? ' is-slot' : ''),
+        cls: 'lb-item' + (k % 2 ? ' flip' : ''),
         rot: rots[k],
         cap: p.date,
         title: p.title,

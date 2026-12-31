@@ -251,5 +251,4 @@ locally, use `npx vercel dev`.
   Blob by a small server function (`api/gallery.js`). Visitors can delete only their own
   drawings; you can delete any of them (see "Guest gallery setup" below).
 - Placeholders still to fill: Inkblot `readTime` ("≈ [6] min read") and the
-  "[Team / Users]" label, the "Adagin logo" text in the Adagin hero, and Little project 4 (an empty slot
-  for now: swap `{ slot: true }` in `src/content/littleProjects.js` for the real project).
+  "[Team / Users]" label, and the "Adagin logo" text in the Adagin hero.
