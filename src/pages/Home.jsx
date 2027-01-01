@@ -1085,7 +1085,8 @@ class Home extends React.Component {
                       See the work →
                     </a>
                     <a
-                      href="https://drive.google.com/file/d/14KXOv5TmmgSs2gMM5o_US6MMcLeUPG1l/view?usp=sharing"
+                      href="/Jayden-Mouton-CV.pdf"
+                      download="Jayden Mouton - UX-UI Designer CV.pdf"
                       className="sk-btn sk-box sk-box-alt sk-hand"
                     >
                       Download CV ↓
@@ -1525,7 +1526,8 @@ class Home extends React.Component {
                     <dd style={{ margin: '0' }}>English, Afrikaanse</dd>
                   </dl>
                   <a
-                    href="https://drive.google.com/file/d/14KXOv5TmmgSs2gMM5o_US6MMcLeUPG1l/view?usp=sharing"
+                    href="/Jayden-Mouton-CV.pdf"
+                    download="Jayden Mouton - UX-UI Designer CV.pdf"
                     className="sk-btn sk-btn-dark sk-box sk-hand"
                     style={{ marginTop: '22px' }}
                   >
